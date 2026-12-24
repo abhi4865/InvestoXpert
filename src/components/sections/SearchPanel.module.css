@@ -1,0 +1,48 @@
+.tabs { display: flex; width: fit-content; }
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 13.65rem;
+  height: 5.6rem;
+  background: rgb(232 232 232 / 92%);
+  color: #999;
+  font-size: 1.875rem;
+}
+.tabs button:first-child { border-radius: 0.6rem 0 0 0; }
+.tabs button:last-child { border-radius: 0 0.6rem 0 0; }
+.tabs button[aria-pressed="true"] { background: #c4c4c4; color: #fff; }
+
+.form {
+  display: grid;
+  grid-template-columns: 24.9rem minmax(0, 1fr) 21.6rem;
+  align-items: center;
+  min-height: 13.15rem;
+  padding: 2rem 2.4rem 2rem 0;
+  border-radius: 0 0.75rem 0.75rem;
+  background: #fff;
+  color: #222;
+}
+.type, .where { min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.type { padding-inline: 5rem 2rem; border-right: 1px solid #d5d5ef; }
+.where { margin-right: 2rem; padding-inline: 4rem 2rem; border-right: 1px solid #d5d5ef; }
+.type > span:first-child, .where > span:first-child { color: #6f6f6f; font-size: 1.875rem; }
+
+.select { position: relative; display: flex; align-items: center; font-size: 2.1rem; }
+.select select { appearance: none; width: 100%; min-width: 0; border: 0; background: transparent; font-weight: 500; padding-right: 2.5rem; cursor: pointer; }
+.select svg { position: absolute; right: 0; pointer-events: none; }
+
+.input { display: flex; align-items: center; gap: 1.25rem; min-height: 3.1rem; color: #777; }
+.input input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: max(13px, 1.0625rem); text-overflow: ellipsis; }
+
+.submit { height: 6.2rem; font-size: 1.75rem; }
+
+@media (max-width: 1199px) {
+  .tabs button { width: 7rem; height: 3.25rem; font-size: 1.125rem; }
+  .form { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem; }
+  .type, .where { margin: 0; padding: 0 0 1rem; border: 0; border-bottom: 1px solid #d5d5ef; }
+  .type > span:first-child, .where > span:first-child { font-size: 1.125rem; }
+  .select { font-size: 1.25rem; }
+  .submit { height: 3.5rem; font-size: 1.125rem; }
+}

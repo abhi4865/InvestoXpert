@@ -1,0 +1,13 @@
+.section { padding-block: 9rem; background: #ececec; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 31rem; align-items: center; gap: 2rem; }
+.layout h2 { max-width: 60rem; font-size: clamp(2rem, 0.5rem + 3.6vw, 4.625rem); font-weight: 500; line-height: 1.42; }
+.layout p { max-width: 62rem; margin-top: 2rem; font-size: max(14px, 1.625rem); line-height: 1.9; }
+.layout img { width: 39rem; max-width: none; height: auto; mix-blend-mode: darken; margin-bottom: -5rem; }
+.button { margin-top: 2.9rem; min-height: 4.6rem; border-radius: 0.6rem; font-size: max(15px, 1.625rem); }
+@media (max-width: 1199px) {
+  .section { padding-block: 4.5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout p { margin-top: 1rem; }
+  .button { margin-top: 1.5rem; min-height: 3.25rem; }
+  .layout img { width: 100%; max-width: 34rem; margin: 0 auto; }
+}

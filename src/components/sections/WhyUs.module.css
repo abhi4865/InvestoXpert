@@ -1,0 +1,13 @@
+.section { padding-block: 8.25rem 5rem; background: #f3f2f1; }
+.layout { display: grid; grid-template-columns: 27rem minmax(0, 1fr); gap: 2.25rem; }
+.eyebrow { color: var(--red); font-size: max(13px, 1.0625rem); }
+.text { max-width: 19rem; margin-top: 1rem; font-size: max(13px, 1.0625rem); line-height: 1.4; }
+.more { display: inline-flex; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: max(13px, 0.9375rem); font-weight: 500; }
+.more svg { color: var(--red); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.card { padding: 1.5rem 1.4rem 2rem; background: #fff; border-radius: 0.5rem; box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 14%); }
+.card img { width: 4rem; height: auto; }
+.card h3 { margin-block: 1rem; font-size: max(14px, 1rem); font-weight: 600; }
+.card p { font-size: max(13px, 1rem); line-height: 1.5; }
+@media (max-width: 1199px) { .section { padding-block: 4.5rem; } .layout { grid-template-columns: 1fr; } .text { max-width: 34rem; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .grid { grid-template-columns: 1fr; } }

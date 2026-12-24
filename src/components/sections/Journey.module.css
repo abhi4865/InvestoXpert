@@ -1,0 +1,46 @@
+.banner { display: grid; grid-template-columns: 44.3rem minmax(0, 1fr); background: #00040c; color: #fff; }
+.banner img { width: 100%; height: 100%; object-fit: cover; }
+.bannerText { align-self: center; padding: 3rem 0 3rem 4.1rem; }
+.bannerKicker { display: inline-block; padding-bottom: 0.25rem; border-bottom: 2px solid var(--red); color: var(--red); font-size: max(14px, 1.375rem); }
+.bannerText h2 { margin-top: 2rem; font-size: clamp(1.75rem, 0.5rem + 2.8vw, 3.25rem); font-weight: 500; line-height: 1.45; }
+.bannerText p:last-child { max-width: 32rem; margin-top: 1.75rem; font-size: max(14px, 1.1875rem); font-weight: 300; line-height: 1.7; }
+
+.commitment { max-width: 34rem; margin: 2.75rem auto; text-align: center; }
+.commitment h2 { font-size: max(16px, 1.375rem); font-weight: 400; }
+.commitment h2::after { content: ""; display: block; width: 21.3rem; max-width: 100%; margin: 1rem auto; border-bottom: 2px solid var(--red); }
+.commitment p { font-size: max(13px, 1.0625rem); line-height: 1.55; }
+
+/* Desktop: info and photo alternate sides around a centre line. */
+.timeline { position: relative; display: grid; gap: 0.6rem; padding-inline: 3.45rem 4.7rem; }
+.timeline::before { content: ""; position: absolute; top: 0; bottom: 8rem; left: calc(50% - 0.5rem); border-left: 2px solid #000; }
+.step { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "photo info"; column-gap: 9.8rem; align-items: center; min-height: 11.5rem; }
+.step:nth-child(even) { grid-template-areas: "info photo"; }
+.step::before { content: ""; position: absolute; left: calc(50% - 0.8rem); top: 3rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #000; }
+.info { grid-area: info; display: flex; align-items: center; gap: 1.5rem; align-self: start; }
+.photo { grid-area: photo; width: 100%; height: auto; border-radius: 0.6rem; }
+.icon { order: 3; width: 10rem; height: auto; margin-left: auto; }
+.step:nth-child(even) .icon { order: 0; margin: 0; }
+.number { align-self: flex-start; padding-top: 1.25rem; font-size: 3rem; }
+.info h3 { font-size: 1.875rem; font-weight: 400; }
+.info h3::after { content: ""; display: block; width: 2rem; margin-block: 0.75rem; border-bottom: 2px solid #000; }
+.info h4 { font-size: max(13px, 1.0625rem); font-weight: 500; }
+.info p { max-width: 23rem; margin-top: 0.75rem; font-size: max(13px, 1rem); line-height: 1.55; }
+
+/* Each row pairs a step with its own photo, offset upwards like the zig-zag in the design. */
+@media (min-width: 1200px) {
+  .step { align-items: start; }
+  .info { padding-top: 0.5rem; }
+}
+
+@media (max-width: 1199px) {
+  .banner { grid-template-columns: 1fr; }
+  .banner img { height: auto; }
+  .bannerText { padding: 2.5rem 1.5rem; }
+  .timeline { gap: 3rem; padding: 0 0 4.5rem; }
+  .timeline::before { display: none; }
+  .step, .step:nth-child(even) { grid-template-columns: 1fr; grid-template-areas: "photo" "info"; row-gap: 1.25rem; }
+  .step::before { display: none; }
+  .icon, .step:nth-child(even) .icon { display: none; }
+  .number { padding-top: 0; font-size: 2.25rem; }
+  .info h3 { font-size: 1.4rem; }
+}

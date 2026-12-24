@@ -1,0 +1,35 @@
+.root { position: relative; }
+
+.track {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track > * { scroll-snap-align: start; }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.5rem;
+}
+.previous { left: -4.1rem; }
+.next { right: -5.75rem; }
+
+/* Keep arrows inside the viewport once side margins get small. */
+@media (max-width: 1199px) {
+  .arrow { width: 2.75rem; height: 2.75rem; }
+  .previous { left: -0.75rem; }
+  .next { right: -0.75rem; }
+}

@@ -1,0 +1,62 @@
+.hero { position: relative; isolation: isolate; min-height: 84rem; background: #2b2b2b; color: #fff; }
+.media { position: absolute; inset: 0; z-index: -1; }
+.media img { object-fit: cover; object-position: top center; }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: min(100% - 2 * var(--gutter), 102rem);
+  margin-inline: auto;
+  padding-top: 2.4rem;
+}
+.logo { width: 12rem; height: auto; margin-top: 0.4rem; }
+.contact {
+  display: grid;
+  place-items: center;
+  width: 12.65rem;
+  height: 5.9rem;
+  border-radius: 3rem;
+  background: #fff;
+  color: #111;
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.content { padding-top: 10rem; }
+.kicker { font-size: 2.375rem; line-height: 1.3; }
+.country { display: block; margin-top: 1rem; font-size: 8.25rem; font-weight: 700; line-height: 1.1; }
+.partner { display: block; margin-top: -0.75rem; font-size: 2.625rem; font-weight: 700; }
+.partner em { color: var(--red); font-style: normal; }
+.intro { max-width: 40.5rem; margin-top: 1.9rem; font-size: 1.625rem; line-height: 1.62; }
+
+.search { position: absolute; inset-inline: 0; top: 56.6rem; }
+
+@media (max-width: 1199px) {
+  .hero { min-height: 0; padding-bottom: 3rem; }
+  .media { bottom: auto; height: 46rem; overflow: hidden; }
+  /* Over-size the image so the strip hidden behind the desktop search card is cropped off. */
+  .media img { height: 136% !important; object-position: 68% top; }
+  .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 20 20 / 80%) 25%, transparent 75%), linear-gradient(transparent 70%, #2b2b2b); }
+  .contact { width: auto; height: auto; padding: 0.75rem 1.5rem; font-size: 1rem; }
+  .logo { width: 9rem; }
+  .content { padding-top: 4rem; min-height: 38rem; }
+  .kicker { font-size: 1.25rem; max-width: 24rem; }
+  .country { font-size: 5rem; }
+  .partner { font-size: 1.75rem; margin-top: -0.25rem; }
+  .intro { max-width: 26rem; font-size: 1rem; }
+  .search { position: static; margin-top: 2rem; }
+}
+
+@media (max-width: 767px) {
+  /* Photo on top, copy below: keeps faces clear of the text. */
+  .media { top: 5.5rem; height: 68vw; }
+  .media img { object-position: 85% top; }
+  .media::after { background: linear-gradient(transparent 70%, #2b2b2b); }
+  .header { padding-top: 0.75rem; align-items: center; }
+  .logo { width: 7.5rem; margin: 0; }
+  .content { min-height: 0; padding-top: calc(68vw + 1rem); }
+  .kicker { font-size: 1rem; }
+  .country { font-size: 4rem; margin-top: 0.25rem; }
+  .partner { font-size: 1.5rem; }
+}

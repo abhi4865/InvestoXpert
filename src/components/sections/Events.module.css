@@ -1,0 +1,15 @@
+.section { padding-block: 10rem 12.25rem; }
+.layout { display: grid; grid-template-columns: 22.5rem minmax(0, 1fr); gap: 0.6rem; width: min(100% - 2 * var(--gutter), 97.6rem); margin-inline: auto; padding-right: 5.6rem; }
+.all { margin-top: 1.25rem; font-weight: 400; }
+.slider { align-self: center; min-width: 0; }
+.card { position: relative; flex: 1 1 0; min-width: 0; height: 15.8rem; overflow: hidden; border-radius: 0.6rem; color: #fff; }
+.card img { object-fit: cover; }
+.caption { position: absolute; inset: auto 0 0; padding: 2.5rem 0.9rem 0.8rem; background: linear-gradient(transparent, rgb(0 0 0 / 85%)); font-size: max(11px, 0.75rem); }
+.caption h3 { max-width: 9rem; font-size: max(11px, 0.75rem); font-weight: 600; line-height: 1.25; }
+.caption p { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.35rem; }
+
+@media (max-width: 1199px) {
+  .section { padding-block: 4.5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding-right: 0; gap: 2rem; }
+  .card { flex: 0 0 min(18rem, 78%); }
+}

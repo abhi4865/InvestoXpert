@@ -1,0 +1,19 @@
+.wrap { margin-top: 1rem; }
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: calc((100% - 3rem) / 2);
+  gap: 3.1rem 3rem;
+  padding: 0.75rem 0.85rem 1.5rem;
+}
+/* Columns scroll as pages; reorder so the first page still reads 1-2 across, then 3-4. */
+@media (min-width: 1200px) {
+  .track > :nth-child(3) { order: 1; }
+  .track > :nth-child(2) { order: 2; }
+  .track > :nth-child(4) { order: 3; }
+}
+@media (max-width: 1199px) {
+  .track { grid-template-rows: auto; grid-auto-columns: calc((100% - 1.25rem) / 2); gap: 1.25rem; padding-inline: 0.25rem; }
+}
+@media (max-width: 599px) { .track { grid-auto-columns: 88%; } }
